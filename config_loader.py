@@ -31,6 +31,8 @@ REQUIRED_KEYS = {
     "LOADING_STYLES": "#",
     "THEME": "catppuccin-mocha",
     "DEBUG": False,
+    "COOKIES_FROM_BROWSER": "BROWSER_NAME",
+    "COOKIES_FROM_FILE": "~/.config/cxc/cookies.txt",
     "MUSIC_DIR": "Music",
     "VIDEO_DIR": "Videos",
 }
@@ -66,6 +68,8 @@ def _render_toml(data):
         "",
         "[settings]",
         line("DEBUG"),
+        line("COOKIES_FROM_BROWSER"),
+        line("COOKIES_FROM_FILE"),
         "",
         "[folders]",
         line("MUSIC_DIR"),

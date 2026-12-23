@@ -9,6 +9,22 @@ CVT = load_config()
 MUSIC_DIR = Path.home() / CVT.MUSIC_DIR
 VIDEO_DIR = Path.home() / CVT.VIDEO_DIR
 
+
+def _cookie_opts():
+    """Return yt-dlp cookie options based on config.
+
+    Prefers a cookies file when it exists; otherwise falls back to a browser
+    name (if configured). Returns an empty dict when nothing is configured.
+    """
+    cookie_file = os.path.expanduser(str(getattr(CVT, "COOKIES_FROM_FILE", "") or ""))
+    if cookie_file and os.path.isfile(cookie_file):
+        return {"cookiefile": cookie_file}
+
+    browser = str(getattr(CVT, "COOKIES_FROM_BROWSER", "") or "").strip()
+    if browser and browser.upper() != "BROWSER_NAME":
+        return {"cookiesfrombrowser": (browser,)}
+    return {}
+
 def SilentLogger():
     def debug(self, msg):
         pass
@@ -38,8 +54,8 @@ ydl_opts = {
         'preferredquality': '192',
     }],
     'outtmpl': str(MUSIC_DIR / '%(title)s.%(ext)s'),
+    **_cookie_opts(),
 }
-
 def check_ffmpeg():
     if shutil.which("ffmpeg") is not None:
         print("Connection Timeout")
@@ -176,6 +192,7 @@ def video_dowloader(query, quality):
         'logger': SilentLogger(),
         'merge_output_format': 'mp4',
         'outtmpl': str(VIDEO_DIR / '%(title)s.%(ext)s'),
+        **_cookie_opts(),
     }
 
     try:

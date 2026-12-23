@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cxc"
+version = "2.0.3"
+description = "CodeX Core, AI Tools For Terminal."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Xyrion" }]
+keywords = ["cli", "music", "ai", "yt-dlp", "terminal"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "requests",
+    "textual",
+    "yt-dlp",
+    "rapidfuzz",
+    "python-vlc",
+]
+
+[project.optional-dependencies]
+dev = ["build"]
+
+[project.urls]
+Homepage = "https://github.com/XyrionMD/cxc"
+
+[project.scripts]
+cxc = "cxc:main"
+
+[tool.setuptools]
+py-modules = ["cxc", "chat", "colors", "downloader", "mpx", "config_loader", "statelib"]

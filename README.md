@@ -17,6 +17,7 @@ A feature-rich command-line tool for music/video downloading, local media manage
 |---------|-------------|
 | 🎵 **Music Search & Download** | Search YouTube and download audio as MP3 (192 kbps) |
 | 🎬 **Video Downloader (DV)** | Download videos at chosen resolutions (e.g., 360p, 720p, 1080p) |
+| 🍪 **Cookie Support** | Pass browser/file cookies to yt-dlp for age-gated or restricted videos |
 | 🔍 **Local Search** | Find downloaded files with fuzzy/typo-tolerant matching |
 | 🎧 **mpx (Music Player X)** | Interactive player with VLC backend (full controls) and mpv fallback |
 | 🤖 **AI Chat** | Terminal-based chat UI powered by Google Gemini API (Textual TUI) |
@@ -26,7 +27,7 @@ A feature-rich command-line tool for music/video downloading, local media manage
 | 🩺 **System State** | Inspect distro, kernel, FFmpeg, API key, Python/venv and config status |
 | 🛠️ **Config CLI** | View, edit, reset and set config values without leaving the terminal |
 | 🐞 **Debug Mode** | Optional verbose error output for chat, downloads and update checks |
-| ⏰ **Time Utility** | Display current time, day, month, and year |
+| ⏰ **Time Utility** | Display current time, day, month, year |
 | 🔄 **Self Update** | Checks PyPI for latest version and upgrades via `pipx` |
 | ⚙️ **TOML Config** | Sectioned `~/.config/cxc/config.toml` with auto-migration from legacy `config.py` |
 
@@ -234,6 +235,8 @@ THEME = "catppuccin-mocha"
 
 [settings]
 DEBUG = false
+COOKIES_FROM_BROWSER = "BROWSER_NAME"
+COOKIES_FROM_FILE = "~/.config/cxc/cookies.txt"
 
 [folders]
 MUSIC_DIR = "Music"
@@ -249,8 +252,12 @@ VIDEO_DIR = "Videos"
 | `[appearance]` | `AI_NAME` | Display name for the AI in chat |
 | `[appearance]` | `THEME` | Textual theme name (`cxc config list-theme`) |
 | `[settings]` | `DEBUG` | Verbose error output when `true` |
+| `[settings]` | `COOKIES_FROM_BROWSER` | Browser name for yt-dlp cookies (e.g. `firefox`, `chrome`); ignored when left as `BROWSER_NAME` |
+| `[settings]` | `COOKIES_FROM_FILE` | Path to a cookies file for yt-dlp; preferred when the file exists |
 | `[folders]` | `MUSIC_DIR` | Folder for downloaded music (relative to `$HOME`) |
 | `[folders]` | `VIDEO_DIR` | Folder for downloaded videos (relative to `$HOME`) |
+
+> **Cookie tip:** For age-restricted or login-gated YouTube videos, set `COOKIES_FROM_BROWSER` to your browser name (e.g. `firefox`), or export cookies to a file and point `COOKIES_FROM_FILE` to it. The cookie file takes priority when it exists.
 
 ### Migration from Old Versions
 
@@ -314,6 +321,7 @@ cxc/
 ├── config_loader.py # Sectioned TOML config, migration, config CLI helpers
 ├── statelib.py      # System/config state report for `cxc state`
 ├── colors.py        # ANSI color constants
+├── pyproject.toml   # Packaging metadata
 ├── LICENSE          # MIT License
 └── README.md        # This file
 ```
@@ -322,7 +330,12 @@ cxc/
 
 ## 📝 Changelog
 
-### v2.0.2 (Current)
+### v2.0.3 (Current)
+- Added yt-dlp cookie support for downloads/search via `COOKIES_FROM_BROWSER` and `COOKIES_FROM_FILE`
+- Cookie file is preferred when present; browser cookies are used as fallback
+- Added `pyproject.toml` packaging metadata (v2.0.3)
+
+### v2.0.2
 - Gemini API key now sent via the `x-goog-api-key` header instead of the URL query string, so error messages can't leak it
 - Version bumped to `2.0.2`
 
